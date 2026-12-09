@@ -1,0 +1,135 @@
+filters:
+  and:
+    - "file.ext == \"md\""
+    - "[\"task\",\"action\",\"issue\"].contains(note.type)"
+    - "(note.scope == \"personal\" && file.inFolder(\"10 - Personal/Records\")) || (note.scope == \"corporate\" && file.inFolder(\"20 - Corporate/Records\")) || (note.scope == \"project\" && note.project_id != null && /^PRJ-(?!0000)[0-9]{4}$/.matches(note.project_id) && file.inFolder(\"30 - Projects/\" + note.project_id + \"/Records\"))"
+    - "note.id != null && note.id.startsWith(if(note.scope == \"project\",note.project_id,if(note.scope == \"corporate\",\"COR\",if(note.scope == \"personal\",\"PER\",\"SHR\"))) + \"-\" + if(note.type == \"task\",\"TSK\",if(note.type == \"meeting\",\"MTG\",if(note.type == \"activity\",\"ACT\",if(note.type == \"action\",\"ACN\",if(note.type == \"issue\",\"ISS\",if(note.type == \"risk\",\"RSK\",if(note.type == \"decision\",\"DEC\",if(note.type == \"milestone\",\"MLS\",if(note.type == \"analysis\",\"ANL\",if(note.type == \"report\",\"RPT\",if(note.type == \"knowledge\",\"KNW\",if(note.type == \"reference\",\"REF\",if(note.type == \"workflow\",\"WFL\",if(note.type == \"standard\",\"STD\",if(note.type == \"checklist\",\"CHK\",if(note.type == \"code_snippet\",\"SNP\",\"\")))))))))))))))) + \"-\") && /^(PER|COR|SHR|PRJ-(?!0000)[0-9]{4})-[A-Z]{3}-(?!0000)[0-9]{4}$/.matches(note.id) && file.name.startsWith(note.id + \" - \")"
+formulas:
+  deadline: "if((note.type == \"task\" && [\"done\", \"cancelled\"].contains(note.status)) || (note.type == \"action\" && [\"done\", \"cancelled\"].contains(note.status)) || (note.type == \"issue\" && [\"resolved\", \"closed\", \"cancelled\"].contains(note.status)), \"종료\", if(!((note.type == \"task\" && [\"open\", \"in_progress\", \"blocked\"].contains(note.status)) || (note.type == \"action\" && [\"open\", \"in_progress\", \"blocked\"].contains(note.status)) || (note.type == \"issue\" && [\"open\", \"investigating\", \"blocked\"].contains(note.status))), \"상태 미분류\", if(note.due == null || note.due == \"\", \"기한 없음\", if(date(note.due) < today(), \"기한 초과\", if(date(note.due) == today(), \"당일\", \"예정\")))))"
+views:
+  - type: table
+    name: "Test"
+    filters: "note.environment == \"test\""
+    order:
+      - file.name
+      - id
+      - scope
+      - project_id
+      - related_project_ids
+      - status
+      - owner
+      - priority
+      - due
+      - formula.deadline
+  - type: table
+    name: "Production"
+    filters: "note.environment == \"production\""
+    order:
+      - file.name
+      - id
+      - scope
+      - project_id
+      - related_project_ids
+      - status
+      - owner
+      - priority
+      - due
+      - formula.deadline
+  - type: table
+    name: "Personal Test"
+    filters: "note.environment == \"test\" && note.scope == \"personal\" && file.inFolder(\"10 - Personal/Records\")"
+    order:
+      - file.name
+      - id
+      - scope
+      - project_id
+      - related_project_ids
+      - status
+      - owner
+      - priority
+      - due
+      - formula.deadline
+  - type: table
+    name: "Personal Production"
+    filters: "note.environment == \"production\" && note.scope == \"personal\" && file.inFolder(\"10 - Personal/Records\")"
+    order:
+      - file.name
+      - id
+      - scope
+      - project_id
+      - related_project_ids
+      - status
+      - owner
+      - priority
+      - due
+      - formula.deadline
+  - type: table
+    name: "Corporate Test"
+    filters: "note.environment == \"test\" && note.scope == \"corporate\" && file.inFolder(\"20 - Corporate/Records\")"
+    order:
+      - file.name
+      - id
+      - scope
+      - project_id
+      - related_project_ids
+      - status
+      - owner
+      - priority
+      - due
+      - formula.deadline
+  - type: table
+    name: "Corporate Production"
+    filters: "note.environment == \"production\" && note.scope == \"corporate\" && file.inFolder(\"20 - Corporate/Records\")"
+    order:
+      - file.name
+      - id
+      - scope
+      - project_id
+      - related_project_ids
+      - status
+      - owner
+      - priority
+      - due
+      - formula.deadline
+  - type: table
+    name: "Dashboard Context"
+    filters: "note.scope == \"project\" && note.project_id != null && /^PRJ-(?!0000)[0-9]{4}$/.matches(note.project_id) && note.project_id == this.project_id && note.environment == this.environment"
+    order:
+      - file.name
+      - id
+      - scope
+      - project_id
+      - related_project_ids
+      - status
+      - owner
+      - priority
+      - due
+      - formula.deadline
+  - type: table
+    name: "PRJ-0001 Test"
+    filters: "note.environment == \"test\" && note.scope == \"project\" && note.project_id != null && /^PRJ-(?!0000)[0-9]{4}$/.matches(note.project_id) && note.project_id == \"PRJ-0001\""
+    order:
+      - file.name
+      - id
+      - scope
+      - project_id
+      - related_project_ids
+      - status
+      - owner
+      - priority
+      - due
+      - formula.deadline
+  - type: table
+    name: "PRJ-0002 Test"
+    filters: "note.environment == \"test\" && note.scope == \"project\" && note.project_id != null && /^PRJ-(?!0000)[0-9]{4}$/.matches(note.project_id) && note.project_id == \"PRJ-0002\""
+    order:
+      - file.name
+      - id
+      - scope
+      - project_id
+      - related_project_ids
+      - status
+      - owner
+      - priority
+      - due
+      - formula.deadline

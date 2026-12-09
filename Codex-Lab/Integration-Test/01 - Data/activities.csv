@@ -1,0 +1,7 @@
+activity_id,activity_name,system,status,progress,predecessor
+EPOD_20010,EPOD Installation,EPOD,Completed,100,
+EPOD_20020,Electrical Connection,EPOD,Completed,100,EPOD_20010
+EPOD_20030,L2 Inspection,EPOD,In Progress,60,EPOD_20020
+EPOD_20040,Energization,EPOD,Not Started,0,EPOD_20030
+EPOD_20050,L3 Startup,EPOD,Not Started,0,EPOD_20040
+EPOD_20060,L4 FPT,EPOD,Not Started,0,EPOD_20050

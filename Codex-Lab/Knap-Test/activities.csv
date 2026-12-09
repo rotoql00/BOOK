@@ -1,0 +1,4 @@
+activity_id,activity_name,system,status
+EPOD_10010,EPOD Installation,Electrical,Not Started
+GEN_10020,Generator Startup,Generator,In Progress
+BMS_10030,BMS Point Test,Control,Completed

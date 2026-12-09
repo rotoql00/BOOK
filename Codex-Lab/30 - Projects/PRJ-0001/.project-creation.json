@@ -1,0 +1,15 @@
+{
+  "input": {
+    "id": "PRJ-0001",
+    "name": "Sample Data Center Project",
+    "type": "Data Center",
+    "environment": "test",
+    "modules": [
+      "Project Controls",
+      "Engineering",
+      "Construction",
+      "Commissioning"
+    ]
+  },
+  "created": "2026-12-09"
+}

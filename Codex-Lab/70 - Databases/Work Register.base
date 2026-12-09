@@ -1,0 +1,573 @@
+filters:
+  and:
+    - "file.ext == \"md\""
+    - "[\"task\",\"meeting\",\"activity\",\"action\",\"issue\",\"risk\",\"decision\",\"milestone\",\"analysis\",\"report\",\"knowledge\",\"reference\",\"workflow\",\"standard\",\"checklist\",\"code_snippet\"].contains(note.type)"
+    - "(note.scope == \"personal\" && file.inFolder(\"10 - Personal/Records\")) || (note.scope == \"corporate\" && file.inFolder(\"20 - Corporate/Records\")) || (note.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(note.project_id) && file.inFolder(\"30 - Projects/\" + note.project_id + \"/Records\")) || (note.scope == \"shared\" && ((note.type == \"reference\" && file.inFolder(\"50 - Resources\")) || (note.type != \"reference\" && file.inFolder(\"40 - Knowledge\"))))"
+    - "note.id != null && note.id.startsWith(if(note.scope == \"project\",note.project_id,if(note.scope == \"corporate\",\"COR\",if(note.scope == \"personal\",\"PER\",\"SHR\"))) + \"-\" + if(note.type == \"task\",\"TSK\",if(note.type == \"meeting\",\"MTG\",if(note.type == \"activity\",\"ACT\",if(note.type == \"action\",\"ACN\",if(note.type == \"issue\",\"ISS\",if(note.type == \"risk\",\"RSK\",if(note.type == \"decision\",\"DEC\",if(note.type == \"milestone\",\"MLS\",if(note.type == \"analysis\",\"ANL\",if(note.type == \"report\",\"RPT\",if(note.type == \"knowledge\",\"KNW\",if(note.type == \"reference\",\"REF\",if(note.type == \"workflow\",\"WFL\",if(note.type == \"standard\",\"STD\",if(note.type == \"checklist\",\"CHK\",if(note.type == \"code_snippet\",\"SNP\",\"\")))))))))))))))) + \"-\") && /^(PER|COR|SHR|PRJ-(?!0000)[0-9]{4})-[A-Z]{3}-(?!0000)[0-9]{4}$/.matches(note.id) && file.name.startsWith(note.id + \" - \")"
+formulas:
+  lifecycle: "if(((note.type == \"task\" && [\"open\",\"in_progress\",\"blocked\"].contains(note.status)) || (note.type == \"action\" && [\"open\",\"in_progress\",\"blocked\"].contains(note.status)) || (note.type == \"issue\" && [\"open\",\"investigating\",\"blocked\"].contains(note.status)) || (note.type == \"activity\" && [\"planned\",\"in_progress\",\"blocked\"].contains(note.status)) || (note.type == \"risk\" && [\"identified\",\"monitoring\",\"mitigating\"].contains(note.status)) || (note.type == \"decision\" && [\"proposed\"].contains(note.status)) || (note.type == \"milestone\" && [\"planned\"].contains(note.status))),\"미결\",if(((note.type == \"task\" && [\"done\",\"cancelled\"].contains(note.status)) || (note.type == \"action\" && [\"done\",\"cancelled\"].contains(note.status)) || (note.type == \"issue\" && [\"resolved\",\"closed\",\"cancelled\"].contains(note.status)) || (note.type == \"activity\" && [\"done\",\"cancelled\"].contains(note.status)) || (note.type == \"risk\" && [\"closed\",\"accepted\"].contains(note.status)) || (note.type == \"decision\" && [\"approved\",\"rejected\",\"superseded\"].contains(note.status)) || (note.type == \"milestone\" && [\"achieved\",\"cancelled\"].contains(note.status))),\"종료\",if([\"project\",\"task\",\"action\",\"issue\",\"activity\",\"risk\",\"decision\",\"milestone\"].contains(note.type),\"상태 미분류\",\"상태 비대상\")))"
+  deadline: "if(formula.lifecycle != \"미결\",formula.lifecycle,if(note.due == null || note.due == \"\", \"기한 없음\",if(date(note.due) < today(),\"기한 초과\",if(date(note.due) == today(),\"당일\",\"예정\"))))"
+views:
+  - type: table
+    name: "Task Production"
+    filters: "note.environment == \"production\" && (note.type == \"task\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Task Test"
+    filters: "note.environment == \"test\" && (note.type == \"task\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Meeting Production"
+    filters: "note.environment == \"production\" && (note.type == \"meeting\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Meeting Test"
+    filters: "note.environment == \"test\" && (note.type == \"meeting\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Action Production"
+    filters: "note.environment == \"production\" && (note.type == \"action\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Action Test"
+    filters: "note.environment == \"test\" && (note.type == \"action\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Issue Production"
+    filters: "note.environment == \"production\" && (note.type == \"issue\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Issue Test"
+    filters: "note.environment == \"test\" && (note.type == \"issue\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Risk Production"
+    filters: "note.environment == \"production\" && (note.type == \"risk\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Risk Test"
+    filters: "note.environment == \"test\" && (note.type == \"risk\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Decision Production"
+    filters: "note.environment == \"production\" && (note.type == \"decision\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Decision Test"
+    filters: "note.environment == \"test\" && (note.type == \"decision\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Milestone Production"
+    filters: "note.environment == \"production\" && (note.type == \"milestone\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Milestone Test"
+    filters: "note.environment == \"test\" && (note.type == \"milestone\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Activity Production"
+    filters: "note.environment == \"production\" && (note.type == \"activity\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Activity Test"
+    filters: "note.environment == \"test\" && (note.type == \"activity\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Analysis Production"
+    filters: "note.environment == \"production\" && (note.type == \"analysis\")"
+    order: ["file.name","record_kind","project_id","data_date","report_date","updated"]
+  - type: table
+    name: "Analysis Test"
+    filters: "note.environment == \"test\" && (note.type == \"analysis\")"
+    order: ["file.name","record_kind","project_id","data_date","report_date","updated"]
+  - type: table
+    name: "Report Production"
+    filters: "note.environment == \"production\" && (note.type == \"report\")"
+    order: ["file.name","record_kind","project_id","data_date","report_date","updated"]
+  - type: table
+    name: "Report Test"
+    filters: "note.environment == \"test\" && (note.type == \"report\")"
+    order: ["file.name","record_kind","project_id","data_date","report_date","updated"]
+  - type: table
+    name: "Knowledge Production"
+    filters: "note.environment == \"production\" && (note.type == \"knowledge\")"
+    order: ["file.name","type","record_kind","source","related"]
+  - type: table
+    name: "Knowledge Test"
+    filters: "note.environment == \"test\" && (note.type == \"knowledge\")"
+    order: ["file.name","type","record_kind","source","related"]
+  - type: table
+    name: "Reference Production"
+    filters: "note.environment == \"production\" && (note.type == \"reference\")"
+    order: ["file.name","type","record_kind","source","related"]
+  - type: table
+    name: "Reference Test"
+    filters: "note.environment == \"test\" && (note.type == \"reference\")"
+    order: ["file.name","type","record_kind","source","related"]
+  - type: table
+    name: "Lessons Learned Production"
+    filters: "note.environment == \"production\" && ([\"lessons-learned\"].contains(note.record_kind))"
+    order: ["file.name","type","record_kind","source","related"]
+  - type: table
+    name: "Lessons Learned Test"
+    filters: "note.environment == \"test\" && ([\"lessons-learned\"].contains(note.record_kind))"
+    order: ["file.name","type","record_kind","source","related"]
+  - type: table
+    name: "All Records Production"
+    filters: "note.environment == \"production\""
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "All Records Test"
+    filters: "note.environment == \"test\""
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Today Production"
+    filters: "note.environment == \"production\" && (formula.deadline == \"당일\")"
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Today Test"
+    filters: "note.environment == \"test\" && (formula.deadline == \"당일\")"
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "This Week Production"
+    filters: "note.environment == \"production\" && (formula.lifecycle == \"미결\" && note.due != null && date(note.due).format(\"GGGG-WW\") == today().format(\"GGGG-WW\"))"
+    sort:
+      - property: due
+        direction: ASC
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "This Week Test"
+    filters: "note.environment == \"test\" && (formula.lifecycle == \"미결\" && note.due != null && date(note.due).format(\"GGGG-WW\") == today().format(\"GGGG-WW\"))"
+    sort:
+      - property: due
+        direction: ASC
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Open Production"
+    filters: "note.environment == \"production\" && (formula.lifecycle == \"미결\")"
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Open Test"
+    filters: "note.environment == \"test\" && (formula.lifecycle == \"미결\")"
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Overdue Production"
+    filters: "note.environment == \"production\" && (formula.deadline == \"기한 초과\")"
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Overdue Test"
+    filters: "note.environment == \"test\" && (formula.deadline == \"기한 초과\")"
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Closed Production"
+    filters: "note.environment == \"production\" && (formula.lifecycle == \"종료\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Closed Test"
+    filters: "note.environment == \"test\" && (formula.lifecycle == \"종료\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Unknown Production"
+    filters: "note.environment == \"production\" && (formula.lifecycle == \"상태 미분류\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Unknown Test"
+    filters: "note.environment == \"test\" && (formula.lifecycle == \"상태 미분류\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Personal Tasks Production"
+    filters: "note.environment == \"production\" && (note.scope == \"personal\" && note.type == \"task\" && formula.lifecycle == \"미결\")"
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Personal Tasks Test"
+    filters: "note.environment == \"test\" && (note.scope == \"personal\" && note.type == \"task\" && formula.lifecycle == \"미결\")"
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Personal Overdue Production"
+    filters: "note.environment == \"production\" && (note.scope == \"personal\" && formula.deadline == \"기한 초과\")"
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Personal Overdue Test"
+    filters: "note.environment == \"test\" && (note.scope == \"personal\" && formula.deadline == \"기한 초과\")"
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Personal Learning Production"
+    filters: "note.environment == \"production\" && (note.scope == \"personal\" && file.hasTag(\"learning\"))"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Personal Learning Test"
+    filters: "note.environment == \"test\" && (note.scope == \"personal\" && file.hasTag(\"learning\"))"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Personal Engineering Production"
+    filters: "note.environment == \"production\" && (note.scope == \"personal\" && file.hasTag(\"personal-development\"))"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Personal Engineering Test"
+    filters: "note.environment == \"test\" && (note.scope == \"personal\" && file.hasTag(\"personal-development\"))"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Personal Recent Production"
+    filters: "note.environment == \"production\" && (note.scope == \"personal\")"
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order: ["file.name","type","project_id","file.mtime"]
+  - type: table
+    name: "Personal Recent Test"
+    filters: "note.environment == \"test\" && (note.scope == \"personal\")"
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order: ["file.name","type","project_id","file.mtime"]
+  - type: table
+    name: "Corporate Meetings and Actions Production"
+    filters: "note.environment == \"production\" && (note.scope == \"corporate\" && [\"meeting\",\"action\"].contains(note.type))"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Corporate Meetings and Actions Test"
+    filters: "note.environment == \"test\" && (note.scope == \"corporate\" && [\"meeting\",\"action\"].contains(note.type))"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Corporate Issues Production"
+    filters: "note.environment == \"production\" && (note.scope == \"corporate\" && note.type == \"issue\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Corporate Issues Test"
+    filters: "note.environment == \"test\" && (note.scope == \"corporate\" && note.type == \"issue\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Corporate Risks Production"
+    filters: "note.environment == \"production\" && (note.scope == \"corporate\" && note.type == \"risk\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Corporate Risks Test"
+    filters: "note.environment == \"test\" && (note.scope == \"corporate\" && note.type == \"risk\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Corporate Decisions Production"
+    filters: "note.environment == \"production\" && (note.scope == \"corporate\" && note.type == \"decision\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Corporate Decisions Test"
+    filters: "note.environment == \"test\" && (note.scope == \"corporate\" && note.type == \"decision\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Corporate Support Production"
+    filters: "note.environment == \"production\" && (note.scope == \"corporate\" && !list(note.related_project_ids).isEmpty() && note.related_project_ids != null)"
+    order: ["file.name","type","related_project_ids","status","owner","due"]
+  - type: table
+    name: "Corporate Support Test"
+    filters: "note.environment == \"test\" && (note.scope == \"corporate\" && !list(note.related_project_ids).isEmpty() && note.related_project_ids != null)"
+    order: ["file.name","type","related_project_ids","status","owner","due"]
+  - type: table
+    name: "Shared Knowledge Production"
+    filters: "note.environment == \"production\" && (note.scope == \"shared\" && [\"knowledge\",\"reference\"].contains(note.type))"
+    order: ["file.name","type","record_kind","source","related"]
+  - type: table
+    name: "Shared Knowledge Test"
+    filters: "note.environment == \"test\" && (note.scope == \"shared\" && [\"knowledge\",\"reference\"].contains(note.type))"
+    order: ["file.name","type","record_kind","source","related"]
+  - type: table
+    name: "Portfolio Records Production"
+    filters: "note.environment == \"production\" && (note.scope == \"project\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Portfolio Records Test"
+    filters: "note.environment == \"test\" && (note.scope == \"project\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Portfolio Milestones Production"
+    filters: "note.environment == \"production\" && (note.scope == \"project\" && note.type == \"milestone\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Portfolio Milestones Test"
+    filters: "note.environment == \"test\" && (note.scope == \"project\" && note.type == \"milestone\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Portfolio Tasks Production"
+    filters: "note.environment == \"production\" && (note.scope == \"project\" && note.type == \"task\" && formula.lifecycle == \"미결\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Portfolio Tasks Test"
+    filters: "note.environment == \"test\" && (note.scope == \"project\" && note.type == \"task\" && formula.lifecycle == \"미결\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Portfolio Actions Production"
+    filters: "note.environment == \"production\" && (note.scope == \"project\" && note.type == \"action\" && formula.lifecycle == \"미결\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Portfolio Actions Test"
+    filters: "note.environment == \"test\" && (note.scope == \"project\" && note.type == \"action\" && formula.lifecycle == \"미결\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Portfolio Issues and Risks Production"
+    filters: "note.environment == \"production\" && (note.scope == \"project\" && [\"issue\",\"risk\"].contains(note.type) && formula.lifecycle == \"미결\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Portfolio Issues and Risks Test"
+    filters: "note.environment == \"test\" && (note.scope == \"project\" && [\"issue\",\"risk\"].contains(note.type) && formula.lifecycle == \"미결\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Portfolio Overdue Production"
+    filters: "note.environment == \"production\" && (note.scope == \"project\" && formula.deadline == \"기한 초과\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Portfolio Overdue Test"
+    filters: "note.environment == \"test\" && (note.scope == \"project\" && formula.deadline == \"기한 초과\")"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","project_id","type","status","owner","due","priority","formula.deadline"]
+  - type: table
+    name: "Portfolio Dates Production"
+    filters: "note.environment == \"production\" && (note.scope == \"project\" && (note.data_date != null || note.report_date != null))"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","record_kind","project_id","data_date","report_date","updated"]
+  - type: table
+    name: "Portfolio Dates Test"
+    filters: "note.environment == \"test\" && (note.scope == \"project\" && (note.data_date != null || note.report_date != null))"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: project_id
+        direction: ASC
+    order: ["file.name","record_kind","project_id","data_date","report_date","updated"]
+  - type: table
+    name: "Portfolio Recent Production"
+    filters: "note.environment == \"production\" && (note.scope == \"project\" && true)"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order: ["file.name","type","project_id","file.mtime"]
+  - type: table
+    name: "Portfolio Recent Test"
+    filters: "note.environment == \"test\" && (note.scope == \"project\" && true)"
+    groupBy:
+      property: project_id
+      direction: ASC
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order: ["file.name","type","project_id","file.mtime"]
+  - type: table
+    name: "Project Milestones"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && (note.type == \"milestone\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Tasks"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && (note.type == \"task\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Meetings"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && (note.type == \"meeting\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Actions"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && (note.type == \"action\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Issues"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && (note.type == \"issue\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Risks"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && (note.type == \"risk\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Decisions"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && (note.type == \"decision\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Activities"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && (note.type == \"activity\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Schedule Updates"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && ([\"schedule-update\"].contains(note.record_kind))"
+    order: ["file.name","record_kind","project_id","data_date","report_date","updated"]
+  - type: table
+    name: "Project Schedule Analyses"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && (note.type == \"analysis\")"
+    order: ["file.name","record_kind","project_id","data_date","report_date","updated"]
+  - type: table
+    name: "Project Reports"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && (note.type == \"report\")"
+    order: ["file.name","record_kind","project_id","data_date","report_date","updated"]
+  - type: table
+    name: "Project Commissioning"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && ([\"commissioning-record\"].contains(note.record_kind))"
+    order: ["file.name","record_kind","project_id","data_date","report_date","updated"]
+  - type: table
+    name: "Project Technical Resources"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && ([\"knowledge\",\"reference\",\"code_snippet\"].contains(note.type) && (note.record_kind == null || note.record_kind != \"lessons-learned\"))"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Lessons Learned"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"project\" && note.project_id == this.project_id && ([\"lessons-learned\"].contains(note.record_kind))"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Corporate Support"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"corporate\" && list(note.related_project_ids).contains(this.project_id)"
+    order: ["file.name","related_project_ids","status","due"]
+  - type: table
+    name: "Project Shared References"
+    filters: "note.environment == this.environment && [\"test\",\"production\"].contains(this.environment) && this.scope == \"project\" && /^PRJ-(?!0000)[0-9]{4}$/.matches(this.project_id) && note.scope == \"shared\" && note.type == \"reference\" && list(note.related_project_ids).contains(this.project_id)"
+    order: ["file.name","type","record_kind","source","related"]
+  - type: table
+    name: "PRJ-0001 Owned Test"
+    filters: "note.environment == \"test\" && note.scope == \"project\" && note.project_id == \"PRJ-0001\""
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "PRJ-0001 Support Test"
+    filters: "note.environment == \"test\" && note.scope == \"corporate\" && list(note.related_project_ids).contains(\"PRJ-0001\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "PRJ-0002 Owned Test"
+    filters: "note.environment == \"test\" && note.scope == \"project\" && note.project_id == \"PRJ-0002\""
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "PRJ-0002 Support Test"
+    filters: "note.environment == \"test\" && note.scope == \"corporate\" && list(note.related_project_ids).contains(\"PRJ-0002\")"
+    order: ["file.name","type","scope","project_id","status","owner","due","priority"]
+  - type: table
+    name: "Project Controls Library Production"
+    filters: "note.environment == \"production\" && file.hasTag(\"project-controls\") && [\"knowledge\",\"reference\",\"analysis\",\"report\",\"workflow\",\"standard\",\"checklist\",\"code_snippet\"].contains(note.type)"
+    groupBy:
+      property: scope
+      direction: ASC
+    order: ["file.name","scope","type","project_id","source"]
+  - type: table
+    name: "Primavera P6 & OPC Library Production"
+    filters: "note.environment == \"production\" && file.hasTag(\"primavera\") && [\"knowledge\",\"reference\",\"analysis\",\"report\",\"workflow\",\"standard\",\"checklist\",\"code_snippet\"].contains(note.type)"
+    groupBy:
+      property: scope
+      direction: ASC
+    order: ["file.name","scope","type","project_id","source"]
+  - type: table
+    name: "Construction Management Library Production"
+    filters: "note.environment == \"production\" && file.hasTag(\"construction\") && [\"knowledge\",\"reference\",\"analysis\",\"report\",\"workflow\",\"standard\",\"checklist\",\"code_snippet\"].contains(note.type)"
+    groupBy:
+      property: scope
+      direction: ASC
+    order: ["file.name","scope","type","project_id","source"]
+  - type: table
+    name: "Data Center Library Production"
+    filters: "note.environment == \"production\" && file.hasTag(\"data-center\") && [\"knowledge\",\"reference\",\"analysis\",\"report\",\"workflow\",\"standard\",\"checklist\",\"code_snippet\"].contains(note.type)"
+    groupBy:
+      property: scope
+      direction: ASC
+    order: ["file.name","scope","type","project_id","source"]
+  - type: table
+    name: "Commissioning Library Production"
+    filters: "note.environment == \"production\" && file.hasTag(\"commissioning\") && [\"knowledge\",\"reference\",\"analysis\",\"report\",\"workflow\",\"standard\",\"checklist\",\"code_snippet\"].contains(note.type)"
+    groupBy:
+      property: scope
+      direction: ASC
+    order: ["file.name","scope","type","project_id","source"]
+  - type: table
+    name: "Software Development Library Production"
+    filters: "note.environment == \"production\" && file.hasTag(\"software\") && [\"knowledge\",\"reference\",\"analysis\",\"report\",\"workflow\",\"standard\",\"checklist\",\"code_snippet\"].contains(note.type)"
+    groupBy:
+      property: scope
+      direction: ASC
+    order: ["file.name","scope","type","project_id","source"]
+  - type: table
+    name: "Database & SQL Library Production"
+    filters: "note.environment == \"production\" && file.hasTag(\"database\") && [\"knowledge\",\"reference\",\"analysis\",\"report\",\"workflow\",\"standard\",\"checklist\",\"code_snippet\"].contains(note.type)"
+    groupBy:
+      property: scope
+      direction: ASC
+    order: ["file.name","scope","type","project_id","source"]
+  - type: table
+    name: "AI & Automation Library Production"
+    filters: "note.environment == \"production\" && file.hasTag(\"automation\") && [\"knowledge\",\"reference\",\"analysis\",\"report\",\"workflow\",\"standard\",\"checklist\",\"code_snippet\"].contains(note.type)"
+    groupBy:
+      property: scope
+      direction: ASC
+    order: ["file.name","scope","type","project_id","source"]
+  - type: table
+    name: "Tools & Platforms Library Production"
+    filters: "note.environment == \"production\" && file.hasTag(\"tools\") && [\"knowledge\",\"reference\",\"analysis\",\"report\",\"workflow\",\"standard\",\"checklist\",\"code_snippet\"].contains(note.type)"
+    groupBy:
+      property: scope
+      direction: ASC
+    order: ["file.name","scope","type","project_id","source"]

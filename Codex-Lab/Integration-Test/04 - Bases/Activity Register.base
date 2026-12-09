@@ -1,0 +1,109 @@
+summaries:
+  average_progress: values.mean().round(2)
+filters:
+  and:
+    - file.folder == "Integration-Test/03 - Activities"
+    - file.ext == "md"
+    - note.system == "EPOD"
+formulas:
+  remaining_progress: 100 - note.progress
+properties:
+  note.activity_id:
+    displayName: Activity ID
+  note.activity_name:
+    displayName: Activity Name
+  note.system:
+    displayName: System
+  note.status:
+    displayName: Status
+  note.progress:
+    displayName: Progress (%)
+  note.predecessor:
+    displayName: Predecessor
+  formula.remaining_progress:
+    displayName: Remaining Progress (%p)
+views:
+  - type: table
+    name: All Activities
+    order:
+      - activity_id
+      - activity_name
+      - system
+      - status
+      - progress
+      - predecessor
+      - formula.remaining_progress
+    sort:
+      - property: activity_id
+        direction: ASC
+    summaries:
+      progress: average_progress
+      activity_id: Filled
+  - type: table
+    name: Completed
+    filters: note.status == "Completed"
+    order:
+      - activity_id
+      - activity_name
+      - system
+      - status
+      - progress
+      - predecessor
+      - formula.remaining_progress
+    sort:
+      - property: activity_id
+        direction: ASC
+    summaries:
+      progress: average_progress
+      activity_id: Filled
+  - type: table
+    name: In Progress
+    filters: note.status == "In Progress"
+    order:
+      - activity_id
+      - activity_name
+      - system
+      - status
+      - progress
+      - predecessor
+      - formula.remaining_progress
+    sort:
+      - property: activity_id
+        direction: ASC
+    summaries:
+      progress: average_progress
+      activity_id: Filled
+  - type: table
+    name: Not Started
+    filters: note.status == "Not Started"
+    order:
+      - activity_id
+      - activity_name
+      - system
+      - status
+      - progress
+      - predecessor
+      - formula.remaining_progress
+    sort:
+      - property: activity_id
+        direction: ASC
+    summaries:
+      progress: average_progress
+      activity_id: Filled
+  - type: table
+    name: Remaining Activities
+    filters: note.status == "In Progress" || note.status == "Not Started"
+    order:
+      - activity_id
+      - activity_name
+      - system
+      - status
+      - progress
+      - predecessor
+      - formula.remaining_progress
+    sort:
+      - property: activity_id
+        direction: ASC
+    summaries:
+      progress: average_progress
+      activity_id: Filled

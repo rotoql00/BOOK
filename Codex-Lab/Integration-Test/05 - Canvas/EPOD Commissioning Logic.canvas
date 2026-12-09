@@ -1,0 +1,111 @@
+{
+  "nodes": [
+    {
+      "id": "0000000000000001",
+      "type": "file",
+      "file": "Integration-Test/03 - Activities/EPOD_20010.md",
+      "x": 0,
+      "y": 0,
+      "width": 350,
+      "height": 330,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000002",
+      "type": "file",
+      "file": "Integration-Test/03 - Activities/EPOD_20020.md",
+      "x": 430,
+      "y": 0,
+      "width": 350,
+      "height": 330,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000003",
+      "type": "file",
+      "file": "Integration-Test/03 - Activities/EPOD_20030.md",
+      "x": 860,
+      "y": 0,
+      "width": 350,
+      "height": 330,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000004",
+      "type": "file",
+      "file": "Integration-Test/03 - Activities/EPOD_20040.md",
+      "x": 1290,
+      "y": 0,
+      "width": 350,
+      "height": 330,
+      "color": "#808080"
+    },
+    {
+      "id": "0000000000000005",
+      "type": "file",
+      "file": "Integration-Test/03 - Activities/EPOD_20050.md",
+      "x": 1720,
+      "y": 0,
+      "width": 350,
+      "height": 330,
+      "color": "#808080"
+    },
+    {
+      "id": "0000000000000006",
+      "type": "file",
+      "file": "Integration-Test/03 - Activities/EPOD_20060.md",
+      "x": 2150,
+      "y": 0,
+      "width": 350,
+      "height": 330,
+      "color": "#808080"
+    }
+  ],
+  "edges": [
+    {
+      "id": "0000000000000065",
+      "fromNode": "0000000000000001",
+      "fromSide": "right",
+      "toNode": "0000000000000002",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "FS"
+    },
+    {
+      "id": "0000000000000066",
+      "fromNode": "0000000000000002",
+      "fromSide": "right",
+      "toNode": "0000000000000003",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "FS"
+    },
+    {
+      "id": "0000000000000067",
+      "fromNode": "0000000000000003",
+      "fromSide": "right",
+      "toNode": "0000000000000004",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "FS"
+    },
+    {
+      "id": "0000000000000068",
+      "fromNode": "0000000000000004",
+      "fromSide": "right",
+      "toNode": "0000000000000005",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "FS"
+    },
+    {
+      "id": "0000000000000069",
+      "fromNode": "0000000000000005",
+      "fromSide": "right",
+      "toNode": "0000000000000006",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "FS"
+    }
+  ]
+}

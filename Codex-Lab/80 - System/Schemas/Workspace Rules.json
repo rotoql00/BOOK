@@ -1,0 +1,145 @@
+{
+  "projectTypes": [
+    "General Project",
+    "Project Controls",
+    "Data Center",
+    "Commissioning",
+    "Software Development",
+    "Research & Consulting"
+  ],
+  "modules": [
+    "Contract & Scope",
+    "Project Controls",
+    "Schedule & Progress",
+    "Delay & Recovery",
+    "Engineering",
+    "Procurement",
+    "Construction",
+    "Commissioning",
+    "Systems & Testing",
+    "Turnover",
+    "Reporting",
+    "Requirements & Design",
+    "Releases",
+    "Research & Analysis",
+    "Attachments",
+    "Archive"
+  ],
+  "prefixes": {
+    "project": "PRJ",
+    "task": "TSK",
+    "meeting": "MTG",
+    "activity": "ACT",
+    "action": "ACN",
+    "issue": "ISS",
+    "risk": "RSK",
+    "decision": "DEC",
+    "milestone": "MLS",
+    "analysis": "ANL",
+    "report": "RPT",
+    "knowledge": "KNW",
+    "reference": "REF",
+    "workflow": "WFL",
+    "standard": "STD",
+    "checklist": "CHK",
+    "code_snippet": "SNP"
+  },
+  "status": {
+    "project": [
+      [
+        "planned",
+        "active",
+        "on_hold"
+      ],
+      [
+        "closed",
+        "cancelled"
+      ]
+    ],
+    "task": [
+      [
+        "open",
+        "in_progress",
+        "blocked"
+      ],
+      [
+        "done",
+        "cancelled"
+      ]
+    ],
+    "action": [
+      [
+        "open",
+        "in_progress",
+        "blocked"
+      ],
+      [
+        "done",
+        "cancelled"
+      ]
+    ],
+    "issue": [
+      [
+        "open",
+        "investigating",
+        "blocked"
+      ],
+      [
+        "resolved",
+        "closed",
+        "cancelled"
+      ]
+    ],
+    "activity": [
+      [
+        "planned",
+        "in_progress",
+        "blocked"
+      ],
+      [
+        "done",
+        "cancelled"
+      ]
+    ],
+    "risk": [
+      [
+        "identified",
+        "monitoring",
+        "mitigating"
+      ],
+      [
+        "closed",
+        "accepted"
+      ]
+    ],
+    "decision": [
+      [
+        "proposed"
+      ],
+      [
+        "approved",
+        "rejected",
+        "superseded"
+      ]
+    ],
+    "milestone": [
+      [
+        "planned"
+      ],
+      [
+        "achieved",
+        "cancelled"
+      ]
+    ]
+  },
+  "scopes": [
+    "personal",
+    "corporate",
+    "project",
+    "shared"
+  ],
+  "environments": [
+    "test",
+    "production"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "input": {
+    "id": "PRJ-0002",
+    "name": "Sample Project Controls Project",
+    "type": "Project Controls",
+    "environment": "test",
+    "modules": [
+      "Project Controls",
+      "Schedule & Progress",
+      "Delay & Recovery",
+      "Reporting"
+    ]
+  },
+  "created": "2026-12-09"
+}

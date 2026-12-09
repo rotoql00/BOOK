@@ -1,0 +1,44 @@
+filters:
+  and:
+    - "file.ext == \"md\""
+    - "note.type == \"project\""
+    - "note.scope == \"project\" && note.project_id != null && /^PRJ-(?!0000)[0-9]{4}$/.matches(note.project_id)"
+    - "note.id == note.project_id"
+    - "file.path == (\"30 - Projects/\" + note.project_id + \"/\" + note.project_id + \" - Project.md\")"
+views:
+  - type: table
+    name: "Portfolio Test"
+    filters: "note.environment == \"test\""
+    order:
+      - file.name
+      - id
+      - project_name
+      - project_type
+      - status
+      - environment
+  - type: table
+    name: "Portfolio Production"
+    filters: "note.environment == \"production\""
+    order:
+      - file.name
+      - id
+      - project_name
+      - project_type
+      - status
+      - environment
+  - type: table
+    name: "Active Test"
+    filters: "note.environment == \"test\" && [\"planned\",\"active\",\"on_hold\"].contains(note.status)"
+    order: ["file.name","project_name","project_type","project_id","status","environment"]
+  - type: table
+    name: "Closed Test"
+    filters: "note.environment == \"test\" && [\"closed\",\"cancelled\"].contains(note.status)"
+    order: ["file.name","project_name","project_type","project_id","status","environment"]
+  - type: table
+    name: "Active Production"
+    filters: "note.environment == \"production\" && [\"planned\",\"active\",\"on_hold\"].contains(note.status)"
+    order: ["file.name","project_name","project_type","project_id","status","environment"]
+  - type: table
+    name: "Closed Production"
+    filters: "note.environment == \"production\" && [\"closed\",\"cancelled\"].contains(note.status)"
+    order: ["file.name","project_name","project_type","project_id","status","environment"]

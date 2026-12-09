@@ -1,0 +1,36 @@
+[
+  {
+    "key": "phase-d-dc-meeting-evidence-index",
+    "scope": "project",
+    "project_id": "PRJ-0001",
+    "type": "action",
+    "template": "Action Item",
+    "environment": "test",
+    "title": "증빙 색인과 장비 목록 대조",
+    "body": "가상 회의 보충 안건에서 시험 증빙 색인과 장비 목록의 식별자를 대조해 불일치 항목을 남기기로 했다. 결과는 원 회의록에 연결한다. 담당자와 기한은 정해지지 않았다.",
+    "properties": {
+      "source": "SIM-DC/MTG-01-ADD-D",
+      "related": [
+        "[[30 - Projects/PRJ-0001/Records/PRJ-0001-MTG-0001 - 모의 데이터센터 공정회의]]"
+      ]
+    }
+  },
+  {
+    "key": "phase-d-rfc3339-reference",
+    "scope": "shared",
+    "type": "reference",
+    "template": "Technical Reference",
+    "environment": "test",
+    "title": "RFC 3339 날짜와 타임스탬프",
+    "body": "## 공개 원문\n\nG. Klyne와 C. Newman, *Date and Time on the Internet: Timestamps*. RFC Editor · 2002년 7월 · §5.6. 2026-12-09 수집. IETF Datatracker HTML을 Defuddle로 확인했다. [공개 원문](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)\n\n## 적용 메모\n\n원문은 연·월·일로 구성한 날짜와 오프셋을 포함한 시각을 설명한다. Vault에서는 공정 기준일을 달력 날짜로 기록하고 파일 수정 시각과 구분한다. 이는 이 Vault의 적용 판단이다.",
+    "properties": {
+      "source": "https://datatracker.ietf.org/doc/html/rfc3339",
+      "tags": [
+        "tools/date"
+      ],
+      "related": [
+        "[[40 - Knowledge/SHR-KNW-0001 - 기준일 구분 학습 기록]]"
+      ]
+    }
+  }
+]
